@@ -16,35 +16,54 @@
       {% for item in site.intern limit: interns_limit %}
         <tr>
           <!-- 时间段 -->
-          <th scope="row" style="width: 25%">
-            {{ item.start_date | date: '%b %d, %Y' }}
-            -
+          <th scope="row" style="width: 25%; vertical-align: top;">
+            {{ item.start_date | date: '%b %d, %Y' }} -
             {{ item.end_date | date: '%b %d, %Y' }}
           </th>
-          <td>
-            <!-- 标题链接到该实习详情页 -->
-            <a class="intern-title" href="{{ item.url | relative_url }}">
-              {{ item.title }}
-            </a><br>
 
-            <!-- 实验室 -->
-            {% if item.lab_link %}
-              <a href="{{ item.lab_link }}" target="_blank" rel="noopener">
-                {{ item.lab_name }}
-              </a>
-            {% else %}
-              {{ item.lab_name }}
-            {% endif %}
-            , advisor:
+          <td style="vertical-align: top;">
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+              <!-- 图标 -->
+              {% if item.icon_path %}
+                <img src="{{ item.icon_path }}" alt="Lab Icon"
+                     style="width: 36px; height: 36px; object-fit: contain; border-radius: 6px; margin-top: 2px;">
+              {% endif %}
 
-            <!-- 导师 -->
-            {% if item.supervisor_link %}
-              <a href="{{ item.supervisor_link }}" target="_blank" rel="noopener">
-                {{ item.supervisor_name }}
-              </a>
-            {% else %}
-              {{ item.supervisor_name }}
-            {% endif %}
+              <div>
+                <!-- 实验室和学校 -->
+                {% if item.lab_link %}
+                  <a href="{{ item.lab_link }}" target="_blank" rel="noopener">
+                    {{ item.lab_name }}
+                  </a>
+                {% else %}
+                  {{ item.lab_name }}
+                {% endif %}
+                , {{ item.university }}<br>
+
+                <!-- 导师 -->
+                advisor:
+                {% if item.supervisor_link %}
+                  <a href="{{ item.supervisor_link }}" target="_blank" rel="noopener">
+                    {{ item.supervisor_name }}
+                  </a>
+                {% else %}
+                  {{ item.supervisor_name }}
+                {% endif %}
+
+                <!-- 内容（展开按钮） -->
+                {% if item.content %}
+                  <br>
+                  <button class="toggle-btn"
+                          style="cursor: pointer; font-size: 0.85em; color: gray; border: none; background: none; padding: 0;"
+                          onclick="let c=this.nextElementSibling; c.style.display=(c.style.display==='block'?'none':'block'); this.innerText=(c.style.display==='block'?'Hide details ▲':'Show details ▼');">
+                    Show details ▼
+                  </button>
+                  <div style="display: none; color: #555; font-size: 0.9em; margin-top: 6px;">
+                    {{ item.content }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
           </td>
         </tr>
       {% endfor %}
