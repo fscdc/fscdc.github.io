@@ -12,21 +12,16 @@
       style="max-height: 60vw"
     {% endif %}
   >
-    <table class="table table-sm table-borderless">
+    <table class="table table-sm table-borderless" style="width: 100%;">
       {% for item in site.intern limit: interns_limit %}
         <tr>
-          <!-- 时间段 -->
-          <th scope="row" style="width: 25%; vertical-align: top;">
-            {{ item.start_date | date: '%b %d, %Y' }} -
-            {{ item.end_date | date: '%b %d, %Y' }}
-          </th>
-
-          <td style="vertical-align: top;">
-            <div style="display: flex; align-items: flex-start; gap: 12px;">
+          <!-- 左列：主要信息 -->
+          <td style="vertical-align: top; width: 75%;">
+            <div style="display: flex; align-items: flex-start; gap: 14px;">
               <!-- 图标 -->
               {% if item.icon_path %}
                 <img src="{{ item.icon_path }}" alt="Lab Icon"
-                     style="width: 36px; height: 36px; object-fit: contain; border-radius: 6px; margin-top: 2px;">
+                     style="width: 50px; height: 50px; object-fit: contain; border-radius: 8px; margin-top: 2px;">
               {% endif %}
 
               <div>
@@ -65,6 +60,11 @@
               </div>
             </div>
           </td>
+
+          <!-- 右列：时间 -->
+          <th scope="row" style="width: 25%; text-align: right; vertical-align: top; font-weight: normal; color: #555;">
+            {{ item.start_date | date: '%b %d, %Y' }}<br>–<br>{{ item.end_date | date: '%b %d, %Y' }}
+          </th>
         </tr>
       {% endfor %}
     </table>
