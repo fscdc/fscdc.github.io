@@ -1,14 +1,70 @@
 ---
 layout: default
 ---
-<div class="intern">
-  <header class="intern-header">
-    <h1 class="intern-title">{{ page.title }}</h1>
-    <p class="intern-meta">
-      Start: {{ page.start_date | date: '%Y-%m-%d' }}<br>
-      End: {{ page.end_date | date: '%Y-%m-%d' }}<br>
 
-      <!-- 实验室链接 -->
+<style>
+.intern-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  transition: background 0.3s;
+}
+.intern-card:hover {
+  background-color: #f1f1f1;
+}
+.intern-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.intern-info {
+  flex: 1;
+}
+.intern-info p {
+  margin: 0;
+  line-height: 1.5;
+}
+.intern-title-line {
+  color: #8c8c8c;
+  font-size: 0.9em;
+}
+.toggle-btn {
+  cursor: pointer;
+  font-size: 0.85em;
+  color: gray;
+  border: none;
+  background: none;
+  padding: 0;
+  margin-top: 3px;
+}
+.toggle-content {
+  display: none;
+  font-size: 0.9em;
+  color: #555;
+  margin-top: 8px;
+}
+</style>
+
+<div class="intern-card">
+  <!-- 实验室图标 -->
+  {% if page.icon_path %}
+    <img src="{{ page.icon_path }}" alt="Lab Icon" class="intern-icon">
+  {% endif %}
+
+  <div class="intern-info">
+    <!-- 时间 -->
+    <p class="intern-title-line">
+      {{ page.start_date | date: '%b %d, %Y' }} – {{ page.end_date | date: '%b %d, %Y' }}
+    </p>
+
+    <!-- 实验室名（带链接） + 学校名（不带链接） -->
+    <p>
       {% if page.lab_link %}
         <a href="{{ page.lab_link }}" target="_blank" rel="noopener">
           {{ page.lab_name }}
@@ -16,10 +72,9 @@ layout: default
       {% else %}
         {{ page.lab_name }}
       {% endif %}
-
-      , advisor:
-
-      <!-- 导师链接 -->
+      , {{ page.university }}
+      <br>
+      advisor:
       {% if page.supervisor_link %}
         <a href="{{ page.supervisor_link }}" target="_blank" rel="noopener">
           {{ page.supervisor_name }}
@@ -27,13 +82,16 @@ layout: default
       {% else %}
         {{ page.supervisor_name }}
       {% endif %}
-      <br>
     </p>
-  </header>
 
-  <article class="intern-content">
-    <div id="markdown-content">
-      {{ content }}
-    </div>
-  </article>
+    <!-- 内容（可展开） -->
+    {% if content %}
+      <button class="toggle-btn" onclick="this.nextElementSibling.style.display = (this.nextElementSibling.style.display === 'block' ? 'none' : 'block')">
+        Show details ▼
+      </button>
+      <div class="toggle-content" id="markdown-content">
+        {{ content }}
+      </div>
+    {% endif %}
+  </div>
 </div>

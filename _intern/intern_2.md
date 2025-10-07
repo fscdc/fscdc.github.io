@@ -4,8 +4,11 @@ layout: intern
 start_date: 2024-07-09
 end_date: 2025-9-26
 
-lab_name: "ENCODE Lab, Westlake University"
+lab_name: "ENCODE Lab"
 lab_link: "https://encode-lab-ai.github.io/"
+
+university: Westlake University
+icon_path: /assets/img/intern_icons/wlu-logo.png
 
 supervisor_name: "Prof Huan Wang"
 supervisor_link: "https://huanwang.tech/"
