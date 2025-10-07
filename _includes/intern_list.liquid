@@ -46,17 +46,6 @@
                 {% endif %}
 
                 <!-- 内容（展开按钮） -->
-                {% if item.content %}
-                  <br>
-                  <button class="toggle-btn"
-                          style="cursor: pointer; font-size: 0.85em; color: gray; border: none; background: none; padding: 0;"
-                          onclick="let c=this.nextElementSibling; c.style.display=(c.style.display==='block'?'none':'block'); this.innerText=(c.style.display==='block'?'Hide details ▲':'Show details ▼');">
-                    Show details ▼
-                  </button>
-                  <div style="display: none; color: #555; font-size: 0.9em; margin-top: 6px;">
-                    {{ item.content }}
-                  </div>
-                {% endif %}
               </div>
             </div>
           </td>
