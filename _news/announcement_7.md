@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One first-author paper has been accepted by Cell Discovery!
+Our paper on backdoor attack in single-cell pre-trained models was accepted by Cell Discovery!
