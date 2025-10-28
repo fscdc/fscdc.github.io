@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our survey on efficient reasoning models was accepted by TMLR!
+One [paper](https://arxiv.org/abs/2504.10903) was accepted by TMLR!

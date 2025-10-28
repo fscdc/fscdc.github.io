@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper on backdoor attack in single-cell pre-trained models was accepted by Cell Discovery!
+One [paper](https://fscdc.github.io/scBackdoor/) was accepted by Cell Discovery!
