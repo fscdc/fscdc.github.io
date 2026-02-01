@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>Nankai University</a>. Tianjin, China.
+subtitle: <a href='https://nus.edu.sg/'>National University of Singapore</a>. Singapore.
 
 profile:
   align: right
