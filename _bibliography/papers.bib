@@ -1,9 +1,9 @@
 @article{feng2025rewardmap,
-  abbr={arXiv},
+  abbr={ICLR},
   title={RewardMap: Tackling Sparse Rewards in Fine-grained Visual Reasoning via Multi-Stage Reinforcement Learning},
   author={Feng†, Sicheng and Tuo†, Kaiwen and Wang, Song and Kong, Lingdong and Zhu, Jianke and Wang, Huan*},
-  journal={arXiv},
-  year={2025},
+  journal={ICLR},
+  year={2026},
   webpage={https://fscdc.github.io/RewardMap/},
   arxiv={https://arxiv.org/abs/2510.02240},
   code={https://github.com/fscdc/RewardMap},
@@ -13,6 +13,20 @@
   preview={rewardmap.png},
   selected={true},
   abstract={Fine-grained visual reasoning remains a core challenge for multimodal large language models (MLLMs). The recently introduced ReasonMap highlights this gap by showing that even advanced MLLMs struggle with spatial reasoning in structured and information-rich settings such as transit maps, a task of clear practical and scientific importance. However, standard reinforcement learning (RL) on such tasks is impeded by sparse rewards and unstable optimization. To address this, we first construct ReasonMap-Plus, an extended dataset that introduces dense reward signals through Visual Question Answering (VQA) tasks, enabling effective cold-start training of fine-grained visual understanding skills. Next, we propose RewardMap, a multi-stage RL framework designed to improve both visual understanding and reasoning capabilities of MLLMs. RewardMap incorporates two key designs. First, we introduce a difficulty-aware reward design that incorporates detail rewards, directly tackling the sparse rewards while providing richer supervision. Second, we propose a multi-stage RL scheme that bootstraps training from simple perception to complex reasoning tasks, offering a more effective cold-start strategy than conventional Supervised Fine-Tuning (SFT). Experiments on ReasonMap and ReasonMap-Plus demonstrate that each component of RewardMap contributes to consistent performance gains, while their combination yields the best results. Moreover, models trained with RewardMap achieve an average improvement of 3.47% across 6 benchmarks spanning spatial reasoning, fine-grained visual reasoning, and general tasks beyond transit maps, underscoring enhanced visual understanding and reasoning capabilities.},
+}
+
+@article{shao2025when,
+  abbr={TMLR},
+  title={When Tokens Talk Too Much: A Survey of Multimodal Long-Context Token Compression across Images, Videos, and Audios},
+  author={Shao†, Kele and Tao†, Keda and Zhang, Kejia and Feng, Sicheng and Cai, Mu and Shang, Yuzhang and You, Haoxuan and Qin, Can and Sui, Yang and Wang*, Huan},
+  journal={TMLR},
+  year={2026},
+  arxiv={https://arxiv.org/abs/2507.20198},
+  code={https://github.com/cokeshao/Awesome-Multimodal-Token-Compression},
+  annotation={† Equal contribution. * Corresponding authors.},
+  preview={token-pruning-survey.png},
+  selected={false},
+  abstract={Multimodal large language models (MLLMs) have made remarkable strides, largely driven by their ability to process increasingly long and complex contexts, such as high-resolution images, extended video sequences, and lengthy audio input. While this ability significantly enhances MLLM capabilities, it introduces substantial computational challenges, primarily due to the quadratic complexity of self-attention mechanisms with numerous input tokens. To mitigate these bottlenecks, token compression has emerged as an auspicious and critical approach, efficiently reducing the number of tokens during both training and inference. In this paper, we present the first systematic survey and synthesis of the burgeoning field of multimodal long context token compression. Recognizing that effective compression strategies are deeply tied to the unique characteristics and redundancies of each modality, we categorize existing approaches by their primary data focus, enabling researchers to quickly access and learn methods tailored to their specific area of interest: (1) image-centric compression, which addresses spatial redundancy in visual data; (2) video-centric compression, which tackles spatio-temporal redundancy in dynamic sequences; and (3) audio-centric compression, which handles temporal and spectral redundancy in acoustic signals. Beyond this modality-driven categorization, we further dissect methods based on their underlying mechanisms, including transformation-based, similarity-based, attention-based, and query-based approaches. By providing a comprehensive and structured overview, this survey aims to consolidate current progress, identify key challenges, and inspire future research directions in this rapidly evolving domain. We also maintain a public repository to continuously track and update the latest advances in this promising area.},
 }
 
 @article{feng2025canmllms,
@@ -62,7 +76,7 @@
 }
 
 @article{feng2024unveiling,
-  abbr={Cell Discov},
+  abbr={Cell Discov.},
   title={Unveiling potential threats: backdoor attacks in single-cell pre-trained models.},
   author={Feng, Sicheng and Li, Siyu and Chen*, Luonan and Chen*, Shengquan},
   journal={Cell Discovery},

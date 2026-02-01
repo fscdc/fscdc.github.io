@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One [paper](https://fscdc.github.io/scBackdoor/) was accepted by Cell Discovery!
+One first-author [paper](https://fscdc.github.io/scBackdoor/) was accepted by Cell Discovery!
