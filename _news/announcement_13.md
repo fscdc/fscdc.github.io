@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One first-author [paper](https://arxiv.org/abs/2505.18675) was accepted by CVPR 2026!
+One first-author paper [ReasonMap](https://arxiv.org/abs/2505.18675) was accepted by CVPR 2026!

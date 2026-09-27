@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One co-author [paper](https://arxiv.org/abs/2507.20198) was accepted by TMLR!
+One co-author paper [Token Compression Survey](https://arxiv.org/abs/2507.20198) was accepted by TMLR!

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One first-author [paper](https://arxiv.org/abs/2510.02240) was accepted by ICLR 2026!
+One first-author paper [RewardMap](https://arxiv.org/abs/2510.02240) was accepted by ICLR 2026!

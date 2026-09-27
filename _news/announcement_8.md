@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One first-author [paper](https://arxiv.org/abs/2504.10903) was accepted by TMLR!
+One first-author paper [Efficient Reasoning Survey](https://arxiv.org/abs/2504.10903) was accepted by TMLR!

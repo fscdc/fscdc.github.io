@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One first-author [paper](https://arxiv.org/abs/2412.00143) was accepted by TMLR!
+One first-author paper [Oracle Pruning](https://arxiv.org/abs/2412.00143) was accepted by TMLR!
