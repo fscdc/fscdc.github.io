@@ -24,8 +24,8 @@
       >
     {% endif %}
     {% comment %}
-      data-zoom-src: zoom into the largest generated version; otherwise medium-zoom reuses the small
-      srcset candidate picked for `sizes` and can't enlarge past its pixel width.
+      data-zoom-src: zoom into the original file. An image picked from the srcset reports a density-scaled
+      naturalWidth (480w at sizes="200px" -> 200px), and medium-zoom never scales past naturalWidth.
     {% endcomment %}
     <img
       src="{% if include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
@@ -66,9 +66,7 @@
       {% endif %}
       {% if include.zoomable %}
         data-zoomable
-        {% if site.imagemagick.enabled %}
-          data-zoom-src="{{ img_path | relative_url }}-{{ site.imagemagick.widths | sort | last }}.webp"
-        {% endif %}
+        data-zoom-src="{{ include.path | relative_url }}"
       {% endif %}
       {% if include.loading %}
         loading="{{ include.loading }}"

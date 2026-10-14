@@ -1111,9 +1111,10 @@ nav[data-toggle="toc"] {
   display: none !important;
 }
 
+// above the fixed navbar (1030) so full-size zooms aren't clipped at the top, below Bootstrap modals (1040+)
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
-  z-index: 999;
+  z-index: 1035;
 }
 
 #toc-sidebar {
