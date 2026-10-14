@@ -1,6 +1,7 @@
 // Initialize medium zoom.
 $(document).ready(function () {
   medium_zoom = mediumZoom("[data-zoomable]", {
-    background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
+    // Mix rather than append "ee": the production CSS minifier shortens #ffffff to #fff, and "#fffee" is invalid.
+    background: "color-mix(in srgb, var(--global-bg-color) 93%, transparent)",
   });
 });
