@@ -21,5 +21,5 @@ intern: true # includes a list of internships
 
 Hi, I'm Sicheng Feng (冯思程), currently a first-year Ph.D. student at the [xML Lab](https://sites.google.com/view/xml-nus) @National University of Singapore, under the supervision of [Prof. Xinchao Wang (Presidential Young Professor)](https://sites.google.com/site/sitexinchaowang/). Previously, I earned my Bachelor's degree in computer science from Nankai University in 2025 and spent my internship time with [Prof. Huan Wang](https://huanwang.tech/) at the [ENCODE Lab](https://westlake-encode-lab.github.io/) @Westlake University. I am broadly interested in reasoning with LLMs/MLLMs/dLLMs (text reasoning, visual reasoning) and efficiency AI (pruning, fast inference).
 
-Services: Reviewer for CVPR (2026), ICML (2026), ECCV (2026), NeurIPS (2026), ICLR (2027), TMLR, TPAMI
+Services: Reviewer for CVPR (2026), ICML (2026), ECCV (2026), NeurIPS (2026), TMLR, TPAMI
 

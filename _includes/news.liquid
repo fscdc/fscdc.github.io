@@ -1,33 +1,64 @@
 <div class="news">
   {% if site.news != blank %}
-    {% assign news_size = site.news | size %}
+    {% assign news = site.news | reverse %}
+    {% assign news_size = news | size %}
+    {% if include.limit and site.announcements.limit %}
+      {% assign news_limit = site.announcements.limit %}
+    {% else %}
+      {% assign news_limit = news_size %}
+    {% endif %}
+    {% assign news_visible = site.announcements.visible | default: 5 %}
+    {% if include.limit and site.announcements.scrollable and news_limit > news_visible %}
+      {% assign news_scroll = true %}
+    {% else %}
+      {% assign news_scroll = false %}
+    {% endif %}
     <div
-      class="table-responsive"
-      {% if include.limit and site.announcements.scrollable and news_size > 3 %}
-        style="max-height: 60vw"
+      {% if news_scroll %}
+        class="news-scroll" data-visible="{{ news_visible }}" tabindex="0" aria-label="news"
       {% endif %}
     >
-      <table class="table table-sm table-borderless">
-        {% assign news = site.news | reverse %}
-        {% if include.limit and site.announcements.limit %}
-          {% assign news_limit = site.announcements.limit %}
-        {% else %}
-          {% assign news_limit = news_size %}
-        {% endif %}
+      <ul class="news-list">
         {% for item in news limit: news_limit %}
-          <tr>
-            <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
-            <td>
-              {% if item.inline %}
-                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-              {% else %}
-                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              {% endif %}
-            </td>
-          </tr>
+          <li>
+            <time class="news-date" datetime="{{ item.date | date: '%Y-%m-%d' }}" title="{{ item.date | date: '%b %d, %Y' }}">
+              {{- item.date | date: '%Y/%m' -}}
+            </time>
+            {% if item.label %}
+              <b class="news-label">[{{ item.label }}]</b>
+            {% endif %}
+            {% if item.inline %}
+              {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+            {% else %}
+              <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+            {% endif %}
+          </li>
         {% endfor %}
-      </table>
+      </ul>
     </div>
+    {% if news_scroll %}
+      <script>
+        (function () {
+          var boxes = document.querySelectorAll('.news-scroll[data-visible]');
+          function fit() {
+            for (var i = 0; i < boxes.length; i++) {
+              var box = boxes[i];
+              var items = box.querySelectorAll('.news-list > li');
+              var n = parseInt(box.getAttribute('data-visible'), 10);
+              if (items.length <= n) {
+                box.style.maxHeight = 'none';
+                continue;
+              }
+              /* clip the box right below the n-th item; the rest stays behind the scroll bar */
+              box.style.maxHeight = items[n - 1].offsetTop + items[n - 1].offsetHeight + 'px';
+            }
+          }
+          fit();
+          window.addEventListener('load', fit);
+          window.addEventListener('resize', fit);
+        })();
+      </script>
+    {% endif %}
   {% else %}
     <p>No news so far...</p>
   {% endif %}

@@ -2,6 +2,7 @@
 layout: post
 date: 2026-2-21 10:00:00-0400
 inline: true
+label: "CVPR'26"
 related_posts: false
 ---
 

@@ -4,6 +4,23 @@
 
 // Typography
 
+// MDB sets Roboto at weight 300; use the humanist stack at regular weight instead
+body {
+  font-family: $font-family-sans;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar,
+.navbar .dropdown-menu a {
+  font-weight: 400;
+}
+
 p,
 h1,
 h2,
@@ -27,6 +44,7 @@ table {
   td,
   th {
     font-size: 1rem;
+    font-weight: 400;
     padding: 1px 1rem 1px 0;
   }
 
@@ -1145,6 +1163,74 @@ ninja-keys::part(ninja-input) {
 
 ninja-keys::part(ninja-input-wrapper) {
   background: var(--global-bg-color);
+}
+
+// news
+
+.news {
+  margin-bottom: 1.5rem;
+}
+
+.news-list {
+  list-style-type: square;
+  margin: 0;
+  padding-left: 1.25rem;
+
+  li {
+    margin-bottom: 0.3rem;
+    line-height: 1.55;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &::marker {
+      color: var(--global-text-color-light);
+    }
+  }
+}
+
+.news-date {
+  display: inline-block;
+  margin-right: 0.15rem;
+  padding: 0 0.35rem;
+  border-radius: 5px;
+  background-color: $news-date-color;
+  color: $white-color;
+  font-size: 0.9em;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-scroll {
+  position: relative; // makes the box the offsetParent of the items, so the script can measure them
+  max-height: 10rem; // fallback without JS; the script sets the exact height of the visible items
+  overflow-y: auto;
+  padding-right: 0.75rem;
+
+  // a styled scroll bar stays visible on macOS instead of hiding as an overlay
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: var(--global-divider-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: var(--global-text-color-light);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--global-theme-color);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--global-text-color-light) var(--global-divider-color);
+  }
 }
 
 // newsletter

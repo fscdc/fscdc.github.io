@@ -23,6 +23,10 @@
         type="image/webp"
       >
     {% endif %}
+    {% comment %}
+      data-zoom-src: zoom into the largest generated version; otherwise medium-zoom reuses the small
+      srcset candidate picked for `sizes` and can't enlarge past its pixel width.
+    {% endcomment %}
     <img
       src="{% if include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
       {% if include.class %}
@@ -62,6 +66,9 @@
       {% endif %}
       {% if include.zoomable %}
         data-zoomable
+        {% if site.imagemagick.enabled %}
+          data-zoom-src="{{ img_path | relative_url }}-{{ site.imagemagick.widths | sort | last }}.webp"
+        {% endif %}
       {% endif %}
       {% if include.loading %}
         loading="{{ include.loading }}"

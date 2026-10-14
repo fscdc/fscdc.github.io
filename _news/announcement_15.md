@@ -2,6 +2,7 @@
 layout: post
 date: 2026-9-28 10:00:00-0400
 inline: true
+label: "NeurIPS'26"
 related_posts: false
 ---
 

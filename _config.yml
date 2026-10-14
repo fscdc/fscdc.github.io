@@ -204,7 +204,8 @@ collections:
 
 announcements:
   enabled: true
-  scrollable: false # adds a vertical scroll bar if there are more than 3 news items
+  scrollable: true # shows only the first `visible` news items on the about page and puts the rest behind a scroll bar
+  visible: 5 # number of news items visible before scrolling
   limit: # leave blank to include all the news in the `_news` folder
 
 latest_posts:
