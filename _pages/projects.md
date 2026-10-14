@@ -3,6 +3,7 @@ layout: page
 title: projects
 permalink: /projects/
 description: A growing collection of my projects.
+published: false # hidden for now, together with the projects collection (see `defaults` in _config.yml)
 nav: true
 nav_order: 3
 display_categories: [hoppy, competition, development]

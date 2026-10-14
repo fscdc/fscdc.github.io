@@ -285,6 +285,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: projects
+    values:
+      published: false # projects are hidden for now; remove this rule (and `published: false` in _pages/projects.md) to show them again
 
 sass:
   style: compressed
