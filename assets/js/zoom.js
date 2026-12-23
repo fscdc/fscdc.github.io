@@ -1,0 +1,1 @@
+$(document).ready(function(){medium_zoom=mediumZoom("[data-zoomable]",{background:"color-mix(in srgb, var(--global-bg-color) 93%, transparent)"})});
