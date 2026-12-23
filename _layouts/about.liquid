@@ -72,6 +72,23 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
+    <!-- Selected open-source projects (`selected: true` in _data/opensource.yml) -->
+    {% if page.selected_opensource %}
+      <h2>
+        <a href="{{ '/open-source/' | relative_url }}" style="color: inherit">selected open source</a>
+      </h2>
+      {% include opensource.liquid selected=true %}
+    {% endif %}
+
+    <!-- Selected blog posts (`selected: true` in the front matter of a post) -->
+    {% assign selected_posts = site.posts | where: 'selected', true %}
+    {% if page.selected_posts and selected_posts.size > 0 %}
+      <h2>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">selected blog</a>
+      </h2>
+      {% include blog_list.liquid posts=selected_posts %}
+    {% endif %}
+
     <!-- Social -->
     {% if page.social %}
       <div class="social">

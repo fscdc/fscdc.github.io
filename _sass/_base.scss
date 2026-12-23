@@ -850,6 +850,21 @@ footer.sticky-bottom {
   }
 }
 
+.github-stars {
+  height: 1.1em;
+  margin-left: 0.35rem;
+  vertical-align: text-bottom;
+}
+
+.blog-list .title a {
+  color: var(--global-text-color);
+
+  &:hover {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
 // Rouge Color Customization
 figure.highlight {
   margin: 0 0 1rem;

@@ -252,6 +252,11 @@
          <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" style="height: 1em; vertical-align: middle;"> Dataset
         </a>
       {% endif %}
+      {% if entry.model %}
+        <a href="{{ entry.model }}" class="btn btn-sm z-depth-0" role="button">
+         <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" style="height: 1em; vertical-align: middle;"> Model
+        </a>
+      {% endif %}
       {% if entry.qbitai %}
         <a href="{{ entry.qbitai }}" class="btn btn-sm z-depth-0" role="button">量子位</a>
       {% endif %}

@@ -290,6 +290,11 @@ defaults:
       type: projects
     values:
       published: false # projects are hidden for now; remove this rule (and `published: false` in _pages/projects.md) to show them again
+  - scope:
+      path: "_posts/2024-05-*"
+      type: posts
+    values:
+      listed: false # early paper notes: still online at their old URLs, but left out of /blog/
 
 sass:
   style: compressed

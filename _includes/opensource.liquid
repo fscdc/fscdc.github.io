@@ -1,0 +1,67 @@
+{% comment %}
+  Lists the projects of _data/opensource.yml with the same markup as the publications.
+  selected=true: only the items with `selected: true`, without the group headings (used on the homepage).
+{% endcomment %}
+<div class="publications">
+  {% for group in site.data.opensource %}
+    {% if include.selected %}
+      {% assign items = group.items | where: 'selected', true %}
+    {% else %}
+      {% assign items = group.items %}
+      <h2 class="bibliography">{{ group.group }}</h2>
+    {% endif %}
+    {% if items.size > 0 %}
+      <ol class="bibliography">
+        {% for item in items %}
+          {% assign repo_url = item.repo | prepend: 'https://github.com/' %}
+          <li>
+            <div class="row">
+              <div class="col col-sm-2 abbr">
+                <abbr class="badge rounded w-100">{{ item.role }}</abbr>
+                {% if item.image %}
+                  {% assign image_path = item.image | prepend: '/assets/img/opensource/' %}
+                  {%
+                    include figure.liquid
+                    loading="lazy"
+                    path=image_path
+                    sizes="200px"
+                    class="preview z-depth-1 rounded"
+                    zoomable=true
+                    alt=item.name
+                  %}
+                {% endif %}
+              </div>
+              <div class="col-sm-8">
+                <div class="title">{{ item.name }}</div>
+                <div class="periodical">
+                  <em>{{ item.repo }}</em>
+                  <img
+                    class="github-stars"
+                    src="https://img.shields.io/github/stars/{{ item.repo }}?style=social"
+                    alt="GitHub stars of {{ item.repo }}"
+                    loading="lazy"
+                  >
+                </div>
+                <div>{{ item.description | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+                <div class="links">
+                  <a href="{{ repo_url }}" class="btn btn-sm z-depth-0" role="button"><i class="fab fa-github"></i> Code</a>
+                  {% if item.website %}
+                    <a href="{{ item.website }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-globe"></i> WEB</a>
+                  {% endif %}
+                  {% if item.paper %}
+                    <a href="{{ item.paper }}" class="btn btn-sm z-depth-0" role="button"><i class="ai ai-arxiv"></i> arXiv</a>
+                  {% endif %}
+                  {% for pr in item.prs %}
+                    <a href="{{ repo_url }}/pull/{{ pr }}" class="btn btn-sm z-depth-0" role="button">
+                      <i class="fa-solid fa-code-pull-request"></i> PR #{{ pr -}}
+                    </a>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  {% endfor %}
+</div>

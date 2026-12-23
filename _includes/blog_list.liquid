@@ -1,0 +1,52 @@
+{% comment %}
+  Lists blog posts with the same markup as the publications.
+  posts: the posts to show; group_by_year=true adds year headings.
+{% endcomment %}
+<div class="publications blog-list">
+  {% assign current_year = '' %}
+  {% unless include.group_by_year %}<ol class="bibliography">{% endunless %}
+    {% for post in include.posts %}
+      {% assign year = post.date | date: '%Y' %}
+      {% if include.group_by_year and year != current_year %}
+        {% assign current_year = year %}
+        {% unless forloop.first %}</ol>{% endunless %}
+        <h2 class="bibliography">{{ year }}</h2>
+        <ol class="bibliography">
+      {% endif %}
+      {% assign external = false %}
+      {% if post.redirect == blank %}
+        {% assign post_url = post.url | relative_url %}
+      {% elsif post.redirect contains '://' %}
+        {% assign post_url = post.redirect %}
+        {% assign external = true %}
+      {% else %}
+        {% assign post_url = post.redirect | relative_url %}
+      {% endif %}
+      <li>
+        <div class="row">
+          <div class="col col-sm-2 abbr">
+            <abbr class="badge rounded w-100">{{ post.date | date: '%b %Y' }}</abbr>
+            {% if post.thumbnail %}
+              {% include figure.liquid loading="lazy" path=post.thumbnail sizes="200px" class="preview z-depth-1 rounded" alt=post.title %}
+            {% endif %}
+          </div>
+          <div class="col-sm-8">
+            <div class="title">
+              <a href="{{ post_url }}" {% if external %}target="_blank" rel="noopener"{% endif %}>{{ post.title }}</a>
+              {% if external %}<i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>{% endif %}
+            </div>
+            {% if post.description %}<div>{{ post.description }}</div>{% endif %}
+            <div class="post-tags">
+              {% unless external %}
+                {{ post.content | number_of_words: 'auto' | divided_by: 180 | plus: 1 }} min read
+              {% endunless %}
+              {% for tag in post.tags %}
+                &nbsp;<a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}"><i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</div>

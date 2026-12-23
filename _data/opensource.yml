@@ -1,0 +1,51 @@
+# Open-source work shown on /open-source/ and, for the items with `selected: true`, on the homepage.
+#
+# - repo: owner/name on GitHub (used for the link and the live star count)
+#   name: displayed title
+#   role: badge above the image, e.g. Owner, Maintainer, Contributor
+#   image: file in assets/img/opensource/ (optional)
+#   description: one or two sentences (Markdown works)
+#   website / paper: extra buttons (optional)
+#   prs: pull requests I authored or co-authored in this repo (optional)
+#   selected: true shows the item on the homepage
+
+- group: projects
+  items:
+    - repo: fscdc/SimpleLoop
+      name: SimpleLoop
+      role: Owner
+      image: simpleloop.png
+      description: >
+        A training and inference framework for looped (recurrent-depth) LLMs, with an architecture modeled on SGLang:
+        per-request depth, loop-aware KV cache, and an OpenAI-compatible server.
+      website: https://fscdc.github.io/SimpleLoop/
+      selected: true
+
+    - repo: VainF/Torch-Pruning
+      name: Torch-Pruning
+      role: Maintainer
+      image: torch-pruning.png
+      description: >
+        A widely used library for structural pruning of any architecture, from CNNs to LLMs and vision foundation models,
+        built on DepGraph (CVPR 2023).
+      paper: https://arxiv.org/abs/2301.12900
+      selected: true
+
+- group: contributions
+  items:
+    - repo: open-compass/VLMEvalKit
+      name: VLMEvalKit
+      role: Contributor
+      image: vlmevalkit.png
+      description: >
+        An open-source evaluation toolkit for large multi-modality models.
+        I co-authored the support for ReasonMap-Plus, then added ReasonMap and fixed ReasonMap-Plus.
+      prs: [1276, 1891]
+
+    - repo: Tencent/AngelSlim
+      name: AngelSlim
+      role: Contributor
+      image: angelslim.png
+      description: >
+        Tencent's model compression toolkit. I added MMFlash inference for vision-language models.
+      prs: [400]
